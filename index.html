@@ -4,20 +4,195 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Nice Day: Fuzzy Weather</title>
+<meta name="description" content="Weather without the numbers. A living sky for where you are, and a short phrase that says it the way a friend would.">
+<meta property="og:title" content="A Nice Day: Fuzzy Weather">
+<meta property="og:description" content="No numbers. Just a nice day.">
+<meta property="og:image" content="https://adwilliams.github.io/aniceday/assets/header.jpg">
+<meta name="theme-color" content="#3b84ef">
 <link rel="stylesheet" href="style.css">
+<style>
+  body.landing {
+    padding: 0;
+    color: #fff;
+    background: linear-gradient(#5aa5f4 0, #3b7fd6 900px, #1f3c74 100%);
+  }
+  .landing a { color: #fff; }
+
+  .hero { position: relative; }
+  .hero img {
+    display: block;
+    width: 100%;
+    min-height: 280px;
+    max-height: 78vh;
+    object-fit: cover;
+  }
+  .hero nav {
+    position: absolute;
+    top: 18px;
+    left: 0;
+    right: 0;
+    max-width: 1080px;
+    padding: 0 24px;
+    text-align: right;
+  }
+  .hero nav a { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 56px 0; }
+
+  .landing h1, .landing h2 { margin: 0 0 12px; line-height: 1.15; }
+  .landing h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+  .landing h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+  .yellow { color: #f7d15a; }
+  .lede { font-size: 1.2rem; max-width: 34em; opacity: 0.95; }
+  .badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    font-weight: 600;
+  }
+
+  .intro { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+  .phone {
+    width: 260px;
+    border-radius: 40px;
+    border: 8px solid #10223f;
+    overflow: hidden;
+    background: #10223f;
+    box-shadow: 0 24px 60px rgba(10, 25, 55, 0.45);
+  }
+  .phone video { display: block; width: 100%; height: auto; }
+
+  .shots {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 8px 24px 24px;
+    margin: 24px auto 0;
+    max-width: 1128px;
+    scrollbar-width: thin;
+  }
+  .shots img {
+    flex: 0 0 auto;
+    width: 240px;
+    height: auto;
+    border-radius: 22px;
+    scroll-snap-align: center;
+    box-shadow: 0 12px 32px rgba(10, 25, 55, 0.35);
+  }
+
+  .skies img { display: block; width: 100%; height: auto; border-radius: 24px; margin-top: 24px; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; margin-top: 24px; }
+  .feature {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 22px 22px 14px;
+  }
+  .feature h3 { font-family: "Maven Pro", "Hind", sans-serif; font-weight: 900; font-size: 1.2rem; margin: 0 0 6px; }
+  .feature ul { margin: 0; padding-left: 1.1em; }
+  .feature li { margin: 4px 0; }
+
+  .site-footer { padding: 40px 0 56px; opacity: 0.85; font-size: 15px; }
+  .site-footer a { margin-right: 20px; }
+
+  @media (max-width: 720px) {
+    .intro { grid-template-columns: 1fr; justify-items: center; }
+    .phone { width: 220px; }
+    .shots img { width: 200px; }
+  }
+</style>
 </head>
-<body>
-<nav><a href="./">A Nice Day</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
-<main>
-  <h1>A Nice Day</h1>
-  <p class="subtitle">Weather without the numbers.</p>
-  <p>A living sky for where you are, and a short phrase that says it the way a friend would. "Picnic weather." "Frosty and starry." "Sky's throwing a fit." No degrees, no percentages, no charts. Just whether it's a nice day.</p>
-  <p>For iPhone, on the App Store.</p>
-  <ul>
-    <li><a href="support.html">Support</a></li>
-    <li><a href="privacy.html">Privacy policy</a></li>
-  </ul>
-  <footer>Weather data from Apple Weather.</footer>
-</main>
+<body class="landing">
+  <header class="hero">
+    <img src="assets/header.jpg" alt="A sunny sky with clouds. No numbers. Just a nice day.">
+    <nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+  </header>
+
+  <section>
+    <div class="wrap intro">
+      <div>
+        <h1>A Nice Day</h1>
+        <p class="lede">Most weather apps give you numbers. A Nice Day gives you a feeling: a living sky for where you are, and a short phrase that says it the way a friend would. No degrees, no percentages, no charts.</p>
+        <span class="badge">For iPhone, coming to the App Store</span>
+      </div>
+      <div class="phone">
+        <video src="assets/storm-to-sun.mp4" poster="assets/storm-to-sun-poster.jpg" autoplay muted loop playsinline aria-label="A thunderstorm clearing to full sun in the app"></video>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>A sky that's <span class="yellow">actually out there</span></h2>
+      <p class="lede">Rain falls harder when it's pouring, snow leans with the wind, and golden hours, starry nights and thunderstorms show up when they really happen.</p>
+    </div>
+    <div class="shots" tabindex="0" aria-label="App screenshots">
+      <img src="assets/shots/01-no-numbers.jpg" alt="Sunny sky saying Picnic weather" loading="lazy">
+      <img src="assets/shots/02-sky-matches.jpg" alt="The sky matches the weather outside" loading="lazy">
+      <img src="assets/shots/03-widgets.jpg" alt="Home Screen and Lock Screen widgets" loading="lazy">
+      <img src="assets/shots/04-every-weather.jpg" alt="Every kind of weather" loading="lazy">
+      <img src="assets/shots/05-tones.jpg" alt="Phrase tones written by Apple Intelligence" loading="lazy">
+      <img src="assets/shots/06-night.jpg" alt="A starry night sky" loading="lazy">
+      <img src="assets/shots/07-golden.jpg" alt="Golden hour" loading="lazy">
+      <img src="assets/shots/08-plus.jpg" alt="A Nice Day Plus" loading="lazy">
+      <img src="assets/shots/09-rain.jpg" alt="Rain" loading="lazy">
+      <img src="assets/shots/10-fog.jpg" alt="Fog" loading="lazy">
+    </div>
+  </section>
+
+  <section class="skies">
+    <div class="wrap">
+      <h2>Said the way <span class="yellow">a friend would</span></h2>
+      <img src="assets/skies.jpg" alt="Five skies: Filter not needed, Picnic weather, Biblical out there, Snowman weather, Frosty and starry" loading="lazy">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Everything it does</h2>
+      <div class="features">
+        <div class="feature">
+          <h3>Anywhere you like</h3>
+          <ul>
+            <li>Use your location, or search for any place</li>
+            <li>Recent places are a tap away</li>
+          </ul>
+        </div>
+        <div class="feature">
+          <h3>Ask Siri</h3>
+          <ul>
+            <li>"Is it A Nice Day?"</li>
+            <li>Check now, later on, or tonight</li>
+            <li>Change place or tone with Shortcuts</li>
+          </ul>
+        </div>
+        <div class="feature">
+          <h3>A Nice Day Plus</h3>
+          <ul>
+            <li>Every Home Screen and Lock Screen widget</li>
+            <li>Cheeky, blunt, grumpy, wholesome and dramatic tones from Apple Intelligence</li>
+            <li>One purchase, shared with your family</li>
+          </ul>
+        </div>
+        <div class="feature">
+          <h3>Private by design</h3>
+          <ul>
+            <li>No accounts, no ads, no tracking</li>
+            <li>Phrases are written on your iPhone</li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap site-footer">
+    <a href="support.html">Support</a><a href="privacy.html">Privacy</a>
+    <p>Weather data from Apple Weather.</p>
+  </footer>
 </body>
 </html>
