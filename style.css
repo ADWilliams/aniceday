@@ -63,3 +63,4 @@ nav a { color: var(--ink); text-decoration: none; margin-right: 18px; opacity: 0
 nav a:hover { opacity: 1; text-decoration: underline; }
 
 footer { margin-top: 36px; color: var(--muted); font-size: 14px; }
+footer p { margin: 0 0 4px; }
