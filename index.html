@@ -23,8 +23,6 @@
   .hero {
     --navy: 14, 44, 110;
     background:
-      linear-gradient(rgba(var(--navy), 0.55), transparent 140px),
-      linear-gradient(90deg, rgba(var(--navy), 0.7) 42%, transparent 82%),
       url("assets/hero-sky.jpg") center bottom / cover,
       #3a80f0;
   }
@@ -45,7 +43,7 @@
     opacity: 1;
     font-weight: 600;
     text-decoration: none;
-    text-shadow: 0 1px 3px rgba(10, 30, 80, 0.4);
+    text-shadow: 0 1px 3px rgba(10, 30, 80, 0.45), 0 0 12px rgba(10, 30, 80, 0.35);
   }
   .hero nav a:hover { text-decoration: underline; }
   .hero nav .brand { gap: 10px; margin-right: auto; font-family: "Maven Pro", "Hind", sans-serif; font-weight: 900; font-size: 18px; }
@@ -60,14 +58,22 @@
     padding-top: 24px;
     padding-bottom: 64px;
   }
-  .hero-copy { align-self: start; padding-top: 40px; }
+  .hero-copy { position: relative; isolation: isolate; align-self: start; padding-top: 40px; }
+  .hero-copy::before {
+    content: "";
+    position: absolute;
+    inset: 0 -80px -40px;
+    z-index: -1;
+    background: radial-gradient(farthest-side, rgba(var(--navy), 0.2), rgba(var(--navy), 0.13) 45%, rgba(var(--navy), 0.04) 75%, transparent);
+    pointer-events: none;
+  }
   .hero h1 {
     font-size: clamp(2.6rem, 5.6vw, 4.2rem);
     line-height: 1.05;
     margin-bottom: 20px;
-    text-shadow: 0 2px 6px rgba(10, 30, 80, 0.3);
+    text-shadow: 0 2px 6px rgba(10, 30, 80, 0.3), 0 0 24px rgba(10, 30, 80, 0.35);
   }
-  .hero .lede { text-shadow: 0 1px 3px rgba(10, 30, 80, 0.35); }
+  .hero .lede { text-shadow: 0 1px 3px rgba(10, 30, 80, 0.45), 0 0 16px rgba(10, 30, 80, 0.4); }
   .availability {
     margin: 20px 0 0;
     font-weight: 600;
@@ -153,9 +159,9 @@
   .site-footer p:first-of-type { margin-top: 16px; }
 
   @media (max-width: 720px) {
-    .hero { background: linear-gradient(rgba(var(--navy), 0.7) 45%, transparent 75%), url("assets/hero-sky.jpg") center bottom / cover, #3a80f0; }
     .hero-body { grid-template-columns: 1fr; justify-items: center; gap: 36px; padding-top: 16px; padding-bottom: 56px; }
     .hero-copy { padding-top: 8px; }
+    .hero-copy::before { inset: -24px -24px -32px; }
     .hero nav { gap: 16px; }
     .phone { width: 220px; }
     .split, .split.reverse { grid-template-columns: 1fr; gap: 40px; }
