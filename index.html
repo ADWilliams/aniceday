@@ -3,15 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Nice Day</title>
+<title>A Nice Day · Weather app for iPhone</title>
 <meta name="description" content="Weather without the numbers. A living sky for where you are, plus a few words that put it the way a friend would.">
 <meta property="og:title" content="A Nice Day">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://niceday.here/">
 <meta property="og:description" content="No numbers. Just a nice day.">
 <meta property="og:image" content="https://niceday.here/assets/header.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6834289933">
+<link rel="canonical" href="https://niceday.here/">
 <meta name="theme-color" content="#3a80f0">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "A Nice Day",
+  "description": "Weather without the numbers. A living sky for where you are, plus a few words that put it the way a friend would.",
+  "url": "https://niceday.here/",
+  "image": "https://niceday.here/assets/icon.png",
+  "applicationCategory": "Weather",
+  "operatingSystem": "iOS 27.0",
+  "downloadUrl": "https://apps.apple.com/app/id6834289933",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 <style>
   body.landing {
     padding: 0;
@@ -74,8 +97,11 @@
     text-shadow: 0 2px 6px rgba(10, 30, 80, 0.3), 0 0 24px rgba(10, 30, 80, 0.35);
   }
   .hero .lede { text-shadow: 0 1px 3px rgba(10, 30, 80, 0.45), 0 0 16px rgba(10, 30, 80, 0.4); }
+  .landing a.store-badge { display: inline-block; margin-top: 24px; line-height: 0; }
+  .store-badge img { width: 156px; height: auto; }
+  .closing { text-align: center; }
   .availability {
-    margin: 20px 0 0;
+    margin: 12px 0 0;
     font-weight: 600;
     text-shadow: 0 1px 3px rgba(10, 30, 80, 0.35);
   }
@@ -207,7 +233,8 @@
       <div class="hero-copy">
         <h1>A nice day,<br><span class="yellow">if it doesn't rain.</span></h1>
         <p class="lede">A Nice Day peeks out the window so you don't have to. You get a living sky for wherever you are, plus a few words that put it the way a friend would. Picnic weather? Umbrella o'clock? One look and you're sorted.</p>
-        <p class="availability"><a href="https://apps.apple.com/app/id6834289933">Out now on the App Store</a>, for iPhone. Sky permitting.</p>
+        <a class="store-badge" href="https://apps.apple.com/app/id6834289933"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+        <p class="availability">Free for iPhone. Sky permitting.</p>
       </div>
       <div class="phone">
         <video src="assets/storm-to-sun.mp4" poster="assets/storm-to-sun-poster.jpg" autoplay muted loop playsinline aria-label="A thunderstorm clearing to full sun in the app"></video>
@@ -223,16 +250,14 @@
       <p class="lede">Drizzle drizzles, and downpours really let rip. Snow leans into the wind. Golden hours, starry nights and thunderstorms only show up when they're really happening out there.</p>
     </div>
     <div class="shots" tabindex="0" aria-label="App screenshots">
-      <img src="assets/shots/01-no-numbers.jpg" alt="Sunny sky saying Picnic weather" loading="lazy">
-      <img src="assets/shots/02-sky-matches.jpg" alt="The sky matches the weather outside" loading="lazy">
-      <img src="assets/shots/03-widgets.jpg" alt="Home Screen and Lock Screen widgets" loading="lazy">
-      <img src="assets/shots/04-every-weather.jpg" alt="Every kind of weather" loading="lazy">
-      <img src="assets/shots/05-tones.jpg" alt="Phrase tones written by Apple Intelligence" loading="lazy">
-      <img src="assets/shots/06-night.jpg" alt="A starry night sky" loading="lazy">
-      <img src="assets/shots/07-golden.jpg" alt="Golden hour" loading="lazy">
-      <img src="assets/shots/08-plus.jpg" alt="A Nice Day Plus" loading="lazy">
-      <img src="assets/shots/09-rain.jpg" alt="Rain" loading="lazy">
-      <img src="assets/shots/10-fog.jpg" alt="Fog" loading="lazy">
+      <img src="assets/shots/01-nice-day.jpg" alt="A nice day, if it doesn't rain: a sunny sky saying Picnic weather" width="660" height="1434" loading="lazy">
+      <img src="assets/shots/02-storm.jpg" alt="Look outside, without going out: a night thunderstorm saying Blanket and a movie" width="660" height="1434" loading="lazy">
+      <img src="assets/shots/03-home-widgets.jpg" alt="Skip the app, glance at the sky: Home Screen widgets saying Snowman weather (A Nice Day Plus)" width="660" height="1434" loading="lazy">
+      <img src="assets/shots/04-tones.jpg" alt="Sarcastic? Grumpy? You pick the tone: the phrase tones sheet" width="660" height="1434" loading="lazy">
+      <img src="assets/shots/05-rain.jpg" alt="Says it like a friend would: a downpour saying Biblical out there" width="660" height="1434" loading="lazy">
+      <img src="assets/shots/06-lock-widgets.jpg" alt="Right there, under the clock: Lock Screen widgets saying Patio weather (A Nice Day Plus)" width="660" height="1434" loading="lazy">
+      <img src="assets/shots/07-fog.jpg" alt="Even fog gets a good line: a foggy sky saying Where'd it all go?" width="660" height="1434" loading="lazy">
+      <img src="assets/shots/08-plus.jpg" alt="Every widget, every tone: the A Nice Day Plus screen" width="660" height="1434" loading="lazy">
     </div>
   </section>
 
@@ -323,11 +348,19 @@
     </div>
   </section>
 
+  <section class="closing">
+    <div class="wrap">
+      <h2>Have <span class="yellow">a nice day.</span></h2>
+      <a class="store-badge" href="https://apps.apple.com/app/id6834289933"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+    </div>
+  </section>
+
   </main>
 
   <footer class="wrap site-footer">
     <a href="support.html">Support</a><a href="privacy.html">Privacy</a>
     <p>Weather data from Apple Weather.</p>
+    <p>Apple, the Apple logo and iPhone are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
     <p>© 2026 Sweet Software. All rights reserved.</p>
   </footer>
   </div>
